@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122427"><meta name="description" content="潮痕 Tidemark · 一场发生在海图上的原创卡牌对决。"><title>潮痕 TIDEMARK · 海图对决</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2313292b'/%3E%3Cpath d='M32 4L39 25 58 32 39 39 32 60 25 39 6 32 25 25Z' fill='%23d4b781'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="materials.js"></script><script defer src="ornaments.js"></script><script defer src="effects.js"></script><script defer src="app.js"></script>
+</head><body data-env="0">
+<header class="mast">
+  <div class="identity"><canvas data-icon="crest" width="90" height="90" aria-hidden="true"></canvas><div class="wordmark">潮 痕<small>TIDEMARK</small></div></div>
+  <nav aria-label="主导航"><button id="tabBattle" class="nav active"><i data-icon="table"></i>对战牌桌</button><button id="tabGallery" class="nav"><i data-icon="stack"></i>卡牌图鉴</button></nav>
+  <div class="headTools"><button id="sound" class="iconButton" aria-label="开启音效" title="开启音效"><i data-icon="mute"></i></button><button id="rules" class="ruleButton"><i data-icon="book"></i><span>规则手册</span></button></div>
+</header>
+<main class="layout">
+ <section class="left">
+  <div id="battle">
+   <div class="sectionTitle"><div><small class="eyebrow">BATTLEFIELD</small><h1>雾港海峡</h1></div><div class="sectionTools"><span class="round" id="round"></span><button id="logButton" class="outlineIcon" title="航海日志" aria-label="航海日志"><i data-icon="log"></i></button></div></div>
+   <div class="chart" id="chart">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="captain enemy"><button id="aiHero" class="hero"><span class="sigil enemySigil"><i data-icon="moon"></i></span><span class="captainText"><small>对手 · 自动领航</small><b>雾港守望者</b></span><strong class="life"><i data-icon="heart"></i><span id="aiHp"></span></strong></button><div id="aiHand" class="enemyHand"></div></div>
+    <div class="fieldRow" id="aiField" aria-label="敌方随从"></div>
+    <div class="equator"><span></span><b id="turnLabel">你的回合</b><span></span></div>
+    <div class="fieldRow" id="youField" aria-label="己方随从"></div>
+    <div class="captain player"><div class="hero"><span class="sigil"><i data-icon="helm"></i></span><span class="captainText"><small>我方 · 领航者</small><b>巡潮船长</b></span><strong class="life"><i data-icon="heart"></i><span id="youHp"></span></strong></div><button id="endTurn" class="brassButton">结束回合<i data-icon="sun"></i></button></div>
+   </div>
+   <div class="handPanel"><div class="handTop"><div class="handTitle"><h2>我的手牌</h2><span id="handCount"></span></div><div class="tideMeter"><b>潮能</b><span id="pips"></span><strong id="energy"></strong></div></div>
+    <div class="handRail"><div id="hand" class="hand"></div><button id="deckPile" title="查看剩余牌库"><span class="deckBack"><i data-icon="crest"></i></span><span id="pileCount"></span></button></div>
+    <div class="handFoot"><span id="hint" aria-live="polite">选择手牌出牌，或选择随从攻击。</span><button id="play" class="playButton" hidden>打出手牌</button><button id="mobileInspect" class="smallButton">鉴赏卡面</button><span id="deckCount" title="剩余牌库"></span></div>
+   </div>
+  </div>
+  <div id="gallery" hidden><div class="sectionTitle"><div><small class="eyebrow">CARD ARCHIVE</small><h1>潮痕图鉴</h1></div><span class="round">全 8 种</span></div><div class="galleryGrid" id="galleryGrid"></div></div>
+ </section>
+ <aside id="studio" class="studio">
+  <div class="studioHeader"><div><small class="eyebrow">PRINT STUDIO</small><h2>卡面鉴赏</h2></div><span class="edition" id="edition">01 / 08</span><button id="closeStudio" class="outlineIcon closeStudio" aria-label="返回牌桌"><i data-icon="close"></i></button></div>
+  <div class="lightbox" id="lightbox">
+   <div class="studioCircle"></div><div class="displayStage" id="displayStage"></div>
+   <div class="switches"><button id="prev" aria-label="上一张卡"><i data-icon="left"></i></button><span><i data-icon="move"></i>滑动卡面，倾转观赏</span><button id="next" aria-label="下一张卡"><i data-icon="right"></i></button></div>
+  </div>
+  <div class="studioControls"><div class="subhead"><h3><i data-icon="sun"></i>环境光源</h3><span id="kelvin"></span></div>
+   <div id="lights" class="lights"></div>
+   <label class="lightAngle"><i data-icon="light"></i><span>灯位</span><input id="angle" type="range" min="-100" max="100" value="0" aria-label="光源水平位置"></label>
+   <details id="layerDetails"><summary><span><i data-icon="layers"></i>印刷工艺</span><b id="finish"></b></summary><div id="layers" class="layers"></div><p id="layerExplain"></p></details>
+  </div>
+ </aside>
+</main>
+<dialog id="modal"><div class="modalHead"><div><small id="modalEn" class="eyebrow"></small><h2 id="modalTitle"></h2></div><button id="closeModal" class="outlineIcon" aria-label="关闭"><i data-icon="close"></i></button></div><div id="modalBody"></div></dialog>
+<div id="fxLayer" aria-hidden="true"></div><canvas id="fx" aria-hidden="true"></canvas><div id="announcer" class="sr" aria-live="polite"></div>
+</body></html>
